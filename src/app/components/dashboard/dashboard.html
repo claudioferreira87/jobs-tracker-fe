@@ -1,0 +1,82 @@
+@if (isOpen()) {
+  <app-modal (onClose)="handleCloseModal()"></app-modal>
+} @else {
+  <div class="container">
+    <div class="nav">
+      <span class="logo">job<span>tracker</span></span>
+      <button class="btn-add" (click)="handleOpenModal()">+ Nova vaga</button>
+    </div>
+    <div class="body">
+      <div class="search-row">
+        <input
+          class="search-input"
+          type="text"
+          placeholder="Buscar por empresa, cargo ou stack..."
+          (input)="searchTerm.next($event.target.value)"
+        />
+      </div>
+      <div class="stats">
+        <div class="stat active">
+          <div class="stat-label">Total</div>
+          <div class="stat-value">{{ jobs().length }}</div>
+        </div>
+        <div class="stat">
+          <div class="stat-label">Em andamento</div>
+          <div class="stat-value teal">{{ progress() }}</div>
+        </div>
+        <div class="stat">
+          <div class="stat-label">Ofertas</div>
+          <div class="stat-value accent">{{ offer() }}</div>
+        </div>
+        <div class="stat">
+          <div class="stat-label">Recusados</div>
+          <div class="stat-value orange">{{ rejected() }}</div>
+        </div>
+      </div>
+      <div class="filters">
+        <span class="chip" [class.active]="selectedStatus() === ''" (click)="onFilterBadges('')"
+          >Todas</span
+        >
+        <span
+          class="chip"
+          [class.active]="selectedStatus() === 'applied'"
+          (click)="onFilterBadges('applied')"
+          >Aplicado</span
+        >
+        <span
+          class="chip"
+          [class.active]="selectedStatus() === 'interview'"
+          (click)="onFilterBadges('interview')"
+          >Entrevista</span
+        >
+        <span
+          class="chip"
+          [class.active]="selectedStatus() === 'test'"
+          (click)="onFilterBadges('test')"
+          >Teste técnico</span
+        >
+        <span
+          class="chip"
+          [class.active]="selectedStatus() === 'offer'"
+          (click)="onFilterBadges('offer')"
+          >Oferta</span
+        >
+        <span
+          class="chip"
+          [class.active]="selectedStatus() === 'waiting'"
+          (click)="onFilterBadges('waiting')"
+          >Aguardando</span
+        >
+        <span
+          class="chip"
+          [class.active]="selectedStatus() === 'rejected'"
+          (click)="onFilterBadges('rejected')"
+          >Recusado</span
+        >
+      </div>
+      <div class="list">
+        <app-card [cards]="filtered()"></app-card>
+      </div>
+    </div>
+  </div>
+}

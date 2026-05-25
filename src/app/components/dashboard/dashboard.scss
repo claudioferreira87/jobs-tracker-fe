@@ -1,0 +1,146 @@
+  .page-label {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10px;
+    color: var(--hint);
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    margin-bottom: 12px;
+  }
+
+  .container {
+    background: var(--surface);
+    border: 0.5px solid var(--border);
+    border-radius: 16px;
+    overflow: hidden;
+    max-width: 780px;
+    margin: 0 auto 48px;
+
+
+    /* NAV */
+    .nav {
+      background: var(--surface2);
+      border-bottom: 0.5px solid var(--border);
+      padding: 16px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+
+
+    .logo {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--accent);
+      letter-spacing: 0.08em;
+    }
+
+    .logo span {
+      color: var(--muted);
+      font-weight: 400;
+    }
+
+    .btn-add {
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      padding: 8px 16px;
+      font-size: 12px;
+      font-family: 'Sora', sans-serif;
+      font-weight: 500;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      transition: opacity 0.15s;
+    }
+
+    .btn-add:hover { opacity: 0.85; }
+  }
+
+    /* BODY */
+    .body {
+      padding: 24px;
+
+      /* SEARCH */
+      .search-row {
+        display: flex;
+        gap: 10px;
+        margin-bottom: 20px;
+      }
+
+      .search-input {
+        flex: 1;
+        background: var(--surface2);
+        border: 0.5px solid var(--border2);
+        border-radius: 8px;
+        padding: 9px 14px;
+        font-size: 12px;
+        color: var(--text);
+        font-family: 'Sora', sans-serif;
+        outline: none;
+      }
+
+      .search-input::placeholder { color: var(--hint); }
+      .search-input:focus { border-color: var(--accent); }
+
+      /* FILTERS */
+      .filters {
+        display: flex;
+        gap: 8px;
+        flex-wrap: wrap;
+        margin-bottom: 24px;
+      }
+
+      .chip {
+        padding: 5px 14px;
+        border-radius: 20px;
+        font-size: 11px;
+        border: 0.5px solid var(--border2);
+        color: var(--muted);
+        background: var(--surface2);
+        cursor: pointer;
+        transition: all 0.15s;
+        font-family: 'Sora', sans-serif;
+      }
+
+      .chip:hover { border-color: var(--accent); color: var(--accent); }
+      .chip.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+
+      /* STATS ROW */
+      .stats {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 10px;
+        margin-bottom: 24px;
+      }
+
+      .stat {
+        background: var(--surface2);
+        border: 0.5px solid var(--border);
+        border-radius: 10px;
+        padding: 12px 14px;
+      }
+
+      .stat-label {
+        font-size: 10px;
+        color: var(--muted);
+        font-family: 'IBM Plex Mono', monospace;
+        letter-spacing: 0.05em;
+        margin-bottom: 4px;
+      }
+
+      .stat-value {
+        font-size: 22px;
+        font-weight: 500;
+        color: var(--text);
+      }
+
+      .stat-value.accent { color: var(--accent); }
+      .stat-value.teal { color: var(--accent2); }
+      .stat-value.orange { color: var(--accent3); }
+
+      /* CARD LIST */
+      .list { display: flex; flex-direction: column; gap: 8px; }
+    }
+  }

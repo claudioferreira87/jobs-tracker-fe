@@ -1,0 +1,117 @@
+@for (card of cards(); track card.id) {
+  @if (card.status === 'interview') {
+    <div class="card entrevista" (click)="goToDetails(card.id)">
+      <div class="card-left">
+        <span class="card-company">{{ card.company }}</span>
+        <span class="card-role">{{ card.role }}</span>
+        <div class="card-meta">
+          @for (stack of card.stacks; track stack.id) {
+            <span class="tag tech">{{ stack.stack }}</span>
+          }
+          <span class="tag gray">{{ card.modality }}</span>
+          <span class="tag ral">{{ card.ral }} €</span>
+        </div>
+      </div>
+      <div class="card-right">
+        <span class="badge entrevista">Entrevista marcada</span>
+        <span class="card-date">{{ card.appliedAt }}</span>
+      </div>
+    </div>
+  }
+  @if (card.status === 'test') {
+    <div class="card teste" (click)="goToDetails(card.id)">
+      <div class="card-left">
+        <span class="card-company">{{ card.company }}</span>
+        <span class="card-role">{{ card.role }}</span>
+        <div class="card-meta">
+          @for (stack of card.stacks; track stack.id) {
+            <span class="tag tech">{{ stack.stack }}</span>
+          }
+          <span class="tag gray">{{ card.city }}</span>
+          <span class="tag ral">{{ card.ral }} €</span>
+        </div>
+      </div>
+      <div class="card-right">
+        <span class="badge teste">Teste técnico</span>
+        <span class="card-date">{{ card.appliedAt }}</span>
+      </div>
+    </div>
+  }
+
+  @if (card.status === 'waiting') {
+    <div class="card aguardando" (click)="goToDetails(card.id)">
+      <div class="card-left">
+        <span class="card-company">{{ card.company }}</span>
+        <span class="card-role">{{ card.role }}</span>
+        <div class="card-meta">
+          @for (stack of card.stacks; track stack.id) {
+            <span class="tag tech">{{ stack.stack }}</span>
+          }
+          <span class="tag gray">{{ card.modality }}</span>
+        </div>
+      </div>
+      <div class="card-right">
+        <span class="badge aguardando">Aguardando resposta</span>
+        <span class="card-date">{{ card.appliedAt }}</span>
+      </div>
+    </div>
+  }
+
+  @if (card.status === 'offer') {
+    <div class="card oferta" (click)="goToDetails(card.id)">
+      <div class="card-left">
+        <span class="card-company">{{ card.company }}</span>
+        <span class="card-role">{{ card.role }}</span>
+        <div class="card-meta">
+          @for (stack of card.stacks; track stack.id) {
+            <span class="tag tech">{{ stack.stack }}</span>
+          }
+          <span class="tag gray">{{ card.city }}</span>
+          <span class="tag ral">{{ card.ral }} €</span>
+        </div>
+      </div>
+      <div class="card-right">
+        <span class="badge oferta">Oferta recebida</span>
+        <span class="card-date">{{ card.appliedAt }}</span>
+      </div>
+    </div>
+  }
+
+  @if (card.status === 'applied') {
+    <div class="card aplicado" (click)="goToDetails(card.id)">
+      <div class="card-left">
+        <span class="card-company">{{ card.company }}</span>
+        <span class="card-role">{{ card.role }}</span>
+        <div class="card-meta">
+          @for (stack of card.stacks; track stack.id) {
+            <span class="tag tech">{{ stack.stack }}</span>
+          }
+          <span class="tag gray">{{ card.city }}</span>
+        </div>
+      </div>
+      <div class="card-right">
+        <span class="badge aplicado">Aplicado</span>
+        <span class="card-date">{{ card.appliedAt }}</span>
+      </div>
+    </div>
+  }
+
+  @if (card.status === 'rejected') {
+    <div class="card recusado" (click)="goToDetails(card.id)">
+      <div class="card-left">
+        <span class="card-company">{{ card.company }}</span>
+        <span class="card-role">{{ card.role }}</span>
+        <div class="card-meta">
+          @for (stack of card.stacks; track stack.id) {
+            <span class="tag tech">{{ stack.stack }}</span>
+          }
+          <span class="tag gray">{{ card.city }}</span>
+        </div>
+      </div>
+      <div class="card-right">
+        <span class="badge recusado">Recusado</span>
+        <span class="card-date">{{ card.appliedAt }}</span>
+      </div>
+    </div>
+  }
+}

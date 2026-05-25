@@ -1,0 +1,92 @@
+
+      .card {
+        background: var(--surface2);
+        border: 0.5px solid var(--border);
+        border-radius: 10px;
+        padding: 14px 16px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        cursor: pointer;
+        transition: border-color 0.15s;
+        position: relative;
+        overflow: hidden;
+      }
+
+      .card::before {
+        content: '';
+        position: absolute;
+        left: 0; top: 0; bottom: 0;
+        width: 3px;
+        background: var(--card-accent, var(--border2));
+        border-radius: 0;
+      }
+
+      .card:hover { border-color: var(--border2); }
+
+      .card.entrevista { --card-accent: #3ecfcf; }
+      .card.teste { --card-accent: #EF9F27; }
+      .card.aplicado { --card-accent: #7c6af7; }
+      .card.oferta { --card-accent: #97c459; }
+      .card.recusado { --card-accent: #E24B4A; }
+      .card.aguardando { --card-accent: #6e6c84; }
+
+      .card-left { display: flex; flex-direction: column; gap: 5px; padding-left: 8px; }
+
+      .card-company {
+        font-size: 13px;
+        font-weight: 500;
+        color: var(--text);
+      }
+
+      .card-role {
+        font-size: 11px;
+        color: var(--muted);
+      }
+
+      .card-meta {
+        display: flex;
+        gap: 6px;
+        margin-top: 2px;
+        flex-wrap: wrap;
+      }
+
+      .tag {
+        font-size: 10px;
+        padding: 2px 8px;
+        border-radius: 4px;
+        font-family: 'IBM Plex Mono', monospace;
+      }
+
+      .tag.tech { background: #0c447c22; color: #85b7eb; }
+      .tag.gray { background: #1e1e32; color: var(--muted); }
+      .tag.ral { background: #1a1a0a; color: #EF9F27; }
+
+      .card-right {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-end;
+        gap: 6px;
+        flex-shrink: 0;
+      }
+
+      .badge {
+        font-size: 10px;
+        padding: 3px 10px;
+        border-radius: 20px;
+        white-space: nowrap;
+        font-family: 'IBM Plex Mono', monospace;
+      }
+
+      .badge.aplicado { background: #1a1a40; color: #9988ee; }
+      .badge.entrevista { background: #0a2a28; color: #3ecfcf; }
+      .badge.teste { background: #2a1a00; color: #EF9F27; }
+      .badge.oferta { background: #0a2a0a; color: #97c459; }
+      .badge.recusado { background: #2a0a0a; color: #f09595; }
+      .badge.aguardando { background: #1e1e2e; color: #6e6c84; }
+
+      .card-date {
+        font-size: 10px;
+        color: var(--hint);
+        font-family: 'IBM Plex Mono', monospace;
+      }

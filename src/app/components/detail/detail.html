@@ -1,0 +1,148 @@
+<div class="screen">
+  <div class="detail-header">
+    <span class="back-btn" (click)="goBack()">← voltar</span>
+    <span class="detail-sep">|</span>
+    <span class="detail-title">Detalhe da vaga</span>
+  </div>
+  <div class="detail-body">
+    <form [formGroup]="form" (ngSubmit)="onHandleSubmit()">
+      @if (job) {
+        <div class="detail-top">
+          <div class="detail-company-block">
+            @if (isOnEdit) {
+              <div class="detail-input">
+                <input type="text" [value]="job.company" formControlName="company" />
+              </div>
+            } @else {
+              <div class="detail-company">{{ job.company }}</div>
+            }
+            @if (isOnEdit) {
+              <div class="detail-input">
+                <input type="text" [value]="job.role" formControlName="role" />
+              </div>
+            } @else {
+              <div class="detail-role">{{ job.role }}</div>
+            }
+            <div class="detail-tags">
+              @if (isOnEdit) {
+                <div class="detail-input">
+                  <input
+                    type="text"
+                    [value]="getStacksString(job.stacks)"
+                    formControlName="stacks"
+                  />
+                </div>
+              } @else {
+                @for (stack of job.stacks; track stack.id) {
+                  <span class="tag tech">{{ stack.stack }}</span>
+                }
+              }
+            </div>
+          </div>
+          <div class="detail-status-block">
+            <span class="detail-badge entrevista">{{ job.status }}</span>
+            <button class="btn-edit" (click)="handleEdit()" type="button">
+              {{ isOnEdit ? 'Cancelar' : 'Editar' }}
+            </button>
+          </div>
+        </div>
+        <div class="detail-grid">
+          <div class="field">
+            <span class="field-label">RAL</span>
+            @if (isOnEdit) {
+              <div class="detail-input">
+                <input type="text" [value]="job.ral + ' €'" formControlName="ral" />
+              </div>
+            } @else {
+              <span class="field-value ral">{{ job.ral }} €</span>
+            }
+          </div>
+          <div class="field">
+            <span class="field-label">Modalidade</span>
+            @if (isOnEdit) {
+              <div class="detail-input">
+                <select class="detail-select" (select)="(job.modality)" formControlName="modality">
+                  <option>Remote</option>
+                  <option>Ibrido</option>
+                  <option>Presenziale</option>
+                </select>
+              </div>
+            } @else {
+              <span class="field-value">{{ job.modality }}</span>
+            }
+          </div>
+          <div class="field">
+            <span class="field-label">Cidade</span>
+            @if (isOnEdit) {
+              <div class="detail-input">
+                <input type="text" [value]="job.city" formControlName="city" />
+              </div>
+            } @else {
+              <span class="field-value">{{ job.city }}</span>
+            }
+          </div>
+          <div class="field">
+            <span class="field-label">Data aplicação</span>
+            @if (isOnEdit) {
+              <div class="detail-input">
+                <input type="text" [value]="job.appliedAt" formControlName="appliedAt" />
+              </div>
+            } @else {
+              <span class="field-value">{{ job.appliedAt }}</span>
+            }
+          </div>
+          <div class="field">
+            <span class="field-label">Próximo passo</span>
+            @if (isOnEdit) {
+              <div class="detail-input">
+                <input
+                  type="text"
+                  [value]="job.nextStep ? job.nextStep : '-'"
+                  formControlName="nextStep"
+                />
+              </div>
+            } @else {
+              <span class="field-value accent">{{ job.nextStep }}</span>
+            }
+          </div>
+          <div class="field">
+            <span class="field-label">Contato</span>
+
+            @if (isOnEdit) {
+              <div class="detail-input">
+                <input
+                  type="text"
+                  [value]="job.contact ? job.contact : '-'"
+                  formControlName="contact"
+                />
+              </div>
+            } @else {
+              <span class="field-value">{{ job.contact }}</span>
+            }
+          </div>
+        </div>
+        <div class="detail-notes">
+          <div class="notes-label">Notas</div>
+
+          @if (isOnEdit) {
+            <div class="detail-input">
+              <input type="text" [value]="job.notes ? job.notes : ''" formControlName="notes" />
+            </div>
+          } @else {
+            <div class="notes-text">
+              {{ job.notes }}
+            </div>
+          }
+        </div>
+      }
+      <div class="detail-actions">
+        <button class="btn-status primary" type="submit" [disabled]="form.invalid">
+          Atualizar vaga
+        </button>
+        <button class="btn-status danger" type="button" (click)="handleDenied()">
+          Marcar como recusado
+        </button>
+      </div>
+    </form>
+  </div>
+</div>

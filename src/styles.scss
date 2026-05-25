@@ -1,1 +1,23 @@
-/* You can add global styles to this file, and also import other style files */
+  :root {
+    --bg: #080810;
+    --surface: #0f0f1a;
+    --surface2: #141425;
+    --border: #1e1e32;
+    --border2: #656572;
+    --accent: #7c6af7;
+    --accent2: #3ecfcf;
+    --accent3: #f7814a;
+    --text: #e8e6f0;
+    --muted: #6e6c84;
+    --hint: #898893;
+  }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Sora', sans-serif;
+    font-size: 14px;
+    line-height: 1.6;
+    min-height: 90vh;
+    padding: 0 24px;
+  }

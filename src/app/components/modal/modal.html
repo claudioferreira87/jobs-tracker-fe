@@ -1,0 +1,63 @@
+<form>
+  <div class="modal-wrap">
+    <div class="modal">
+      <div class="modal-title">Nova vaga</div>
+      <div class="form-grid">
+        <div class="form-field">
+          <label class="form-label">Empresa</label>
+          <input class="form-input" type="text" placeholder="ex: Intesa Sanpaolo" />
+        </div>
+        <div class="form-field">
+          <label class="form-label">Cargo</label>
+          <input class="form-input" type="text" placeholder="ex: Angular Developer" />
+        </div>
+        <div class="form-field">
+          <label class="form-label">RAL</label>
+          <input class="form-input" type="text" placeholder="ex: 45000" />
+        </div>
+        <div class="form-field">
+          <label class="form-label">Modalidade</label>
+          <select class="form-select">
+            <option>Remote</option>
+            <option>Ibrido</option>
+            <option>Presenziale</option>
+          </select>
+        </div>
+        <div class="form-field">
+          <label class="form-label">Cidade</label>
+          <input class="form-input" type="text" placeholder="ex: Milano" />
+        </div>
+        <div class="form-field">
+          <label class="form-label">Status</label>
+          <select class="form-select">
+            <option>Aplicado</option>
+            <option>Entrevista marcada</option>
+            <option>Teste técnico</option>
+            <option>Aguardando resposta</option>
+            <option>Oferta recebida</option>
+            <option>Recusado</option>
+          </select>
+        </div>
+        <div class="form-field full">
+          <label class="form-label">Stack / Tecnologias</label>
+          <input class="form-input" type="text" placeholder="ex: Angular, TypeScript, NgRx" />
+        </div>
+        <div class="form-field full">
+          <label class="form-label">Link da vaga</label>
+          <input class="form-input" type="text" placeholder="https://linkedin.com/..." />
+        </div>
+        <div class="form-field full">
+          <label class="form-label">Notas</label>
+          <textarea
+            class="form-textarea"
+            placeholder="Observações sobre a vaga, contato, próximos passos..."
+          ></textarea>
+        </div>
+      </div>
+      <div class="modal-actions">
+        <button class="btn-cancel" (click)="handleCloseModal()">Cancelar</button>
+        <button class="btn-save">Salvar vaga</button>
+      </div>
+    </div>
+  </div>
+</form>
